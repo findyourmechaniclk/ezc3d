@@ -1,6 +1,8 @@
 name: Run the tests
 
-on: [pull_request]
+on:
+  workflow_dispatch:
+  "pull_request":
 
 env:
   BUILD_FOLDER: build

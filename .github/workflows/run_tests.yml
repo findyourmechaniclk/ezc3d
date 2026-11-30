@@ -24,7 +24,7 @@ jobs:
             prefix: /Users/runner/miniconda3/envs/ezc3d
           - os: windows-latest
             label: win-64
-            prefix: C:\Miniconda3\envs\ezc3d
+            prefix: C:\\Miniconda3\\envs\\ezc3d
     name: ${{ matrix.label }}
     runs-on: ${{ matrix.os }}
     defaults:
@@ -46,6 +46,14 @@ jobs:
           activate-environment: ezc3d
           environment-file: environment.yml
         
+      - name: Cache conda packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.conda/pkgs
+          key: ${{ runner.os }}-conda-${{ hashFiles('environment.yml') }}
+          restore-keys: |
+            ${{ runner.os }}-conda-
+
       - name: Print conda info
         run: | 
           conda info
